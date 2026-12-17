@@ -752,8 +752,7 @@ setInterval(()=>{const on=t.matches(':hover')||t.classList.contains('flip-on');i
 const f=t.querySelector('.tf').getBoundingClientRect(),vw=v.videoWidth||1280,vh=v.videoHeight||676;if(!f.width)return;
 const sc=Math.max(f.width/vw,f.height/vh),dw=vw*sc,dh=vh*sc,ox=(f.width-dw)/2,oy=(f.height-dh)/2,fr=Math.min(N-1,Math.floor((v.currentTime||0)*FPS));
 L.forEach(l=>{const r=l.getBoundingClientRect(),x=(r.left+r.width/2-f.left-ox)/dw,y=(r.top+r.height/2-f.top-oy)/dh,c=Math.max(0,Math.min(C-1,Math.floor(x*C))),rr=Math.max(0,Math.min(R-1,Math.floor((y-Y0)/(Y1-Y0)*R)));l.style.color=bit(fr,c,rr)?'#000':'#fff'})},80)})();
-grid.addEventListener('click',e=>{const a=e.target.closest('.gt');if(!a||!matchMedia('(hover:none)').matches)return;
- if(!a.classList.contains('flip-on')){e.preventDefault();e.stopPropagation();gts.forEach(c=>c.classList.remove('flip-on'));a.classList.add('flip-on')}});
+/* touch: a tap on a tile goes straight to the project (no intermediate hover state) */
 document.addEventListener('click',e=>{if(!e.target.closest('.gt'))gts.forEach(c=>c.classList.remove('flip-on'))});
 
 
