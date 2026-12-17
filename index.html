@@ -795,6 +795,7 @@ function render(k){cur=k;menuOpen(false);document.querySelectorAll('#v-proj vide
  else if(k==='info'){$('#v-info').classList.add('on');document.title='Info — ROTEM SHARABI';scrollTo(0,0)}
  else{const i=PROJECTS.findIndex(p=>'work-'+p.slug===k),pv=$('#v-proj');pv.innerHTML=projectHTML(i);noOrphans(pv);pv.classList.add('on');document.title=PROJECTS[i].title+' — ROTEM SHARABI';scrollTo(0,0);reveal(pv,'.blk,.vi');
   pv.querySelectorAll('.pp').forEach(b=>b.onclick=()=>{const s=b.closest('.blk').querySelector('svg'),paused=b.dataset.p==='1';paused?s.unpauseAnimations():s.pauseAnimations();b.dataset.p=paused?'0':'1';b.textContent=paused?'PAUSE':'PLAY';b.setAttribute('aria-label',paused?'Pause animation':'Play animation')});
+  {const av=pv.querySelector('video[controls]');if(av&&!reduce&&av.getBoundingClientRect().top<innerHeight*.85){av.currentTime=0;const pr=av.play();if(pr&&pr.catch)pr.catch(()=>{av.muted=true;av.play().catch(()=>{})})}}
   if(reduce)pv.querySelectorAll('svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations())}
  $('.chip').hidden=!filter||k!=='home'}
 
