@@ -504,14 +504,28 @@ const PROJECTS=[
    ['t','The colour study was cut from paper first, then the figures were built on top of it.',8]
   ]},
  /* ---- REAL PROJECT 03 ---- */
- {slug:'dwello',vsp:[12,12,12],real:true,title:'Dwello',tsz:'clamp(60px,16vw,300px)',cats:['Product Design','UX/UI Design'],kind:'ui',pal:9,seed:3,v:0,
+ {slug:'dwello',vsp:[12, 12, 5, 7, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 12],real:true,title:'Dwello',tsz:'clamp(60px,16vw,300px)',cats:['Product Design','UX/UI Design'],kind:'ui',pal:9,seed:3,v:0,
   src:'img/dw-cover.jpg',cover:{w:20,x:90.4,ar:0.7714,gap:-32.7,sp:.03},
   facts:['Mobile app / UX/UI','Shenkar, Digital Products 1.0 (Aviran Revach), Year 2'],
   note:'A mobile app that makes the apartment search clearer, more organized and calmer.',
   desc:'A smart app that supports users throughout the apartment search process, making it feel clearer, more organized, and calmer.',
+  more:['Looking for an apartment happens across nine apps at once. Dwello brings search, visit coordination, comparison, contract closing and move-in into one place.','Designed around Noa, 27, an interior design student who needs to compare options clearly and keep track of what she has seen.'],
   blocks:[
    ['img',92,50,1.3774,'img/dw-ph1.jpg','Dwello app screens: home, saved apartments and apartment details'],
    ['img',92,50,1.3774,'img/dw-ph2.jpg','Dwello app screens: visit checklist, comparison and move-in'],
+   ['img',92,50,0.817,'img/dw-noa.jpg','Noa, the Dwello persona'],
+   ['img',92,50,2.3626,'img/dw-c1.jpg','Visit today and missing document cards'],
+   ['img',92,50,0.2466,'img/dw-wf-home.jpg','Home wireframe'],
+   ['img',92,50,0.2142,'img/dw-wf-saved.jpg','Saved apartments wireframe'],
+   ['img',92,50,0.266,'img/dw-wf-compare.jpg','Comparison wireframe'],
+   ['img',92,50,0.2394,'img/dw-s1.jpg','Final design: home'],
+   ['img',92,50,0.2394,'img/dw-s2.jpg','Final design: saved apartments'],
+   ['img',92,50,0.2261,'img/dw-s3.jpg','Final design: apartment details'],
+   ['img',92,50,0.2937,'img/dw-s4.jpg','Final design: visit checklist'],
+   ['img',92,50,0.2593,'img/dw-s5.jpg','Final design: comparison'],
+   ['img',92,50,0.2937,'img/dw-s6.jpg','Final design: closing and move-in'],
+   ['img',92,50,1.6929,'img/dw-c3.jpg','Comparison header'],
+   ['img',92,50,1.3782,'img/dw-c4.jpg','Priority actions'],
    ['sw',[['#1A1A1A','Soft black','Primary text'],['#666666','Dark grey','Secondary text'],['#D3D3D3','Mid grey','Lines, secondary icons'],['#F2F2F2','Light grey','Cards, inner areas'],['#FFFFFF','White','Background, clean elements'],['#F2F5EF','Pale green','Cards that carry the main action'],['#315C3B','Green','Brand colour, draws the eye to the main action']]]
   ]},
  /* ---- REAL PROJECT 04 ---- */
@@ -728,7 +742,7 @@ function block(b,p){const pi=p.pal,T=p.title,k=x=>x==null?p.kind:x;
   case 'vid':return `<div class="blk i" style="--wv:${b[1]};--x:${b[2]};--ar:${b[3]}"><figure><video src="${esc(b[4])}" autoplay muted loop playsinline></video></figure></div>`}
  return ''}
 /* Grid White project page: a collage of the work on the left, the text on the right */
-function projectHTMLvg(i){if(PROJECTS[i].slug==='dwello')return projectHTMLdw(i);const p=PROJECTS[i],n=String(i+1).padStart(2,'0'),N=String(PROJECTS.length).padStart(2,'0'),nx=PROJECTS[(i+1)%PROJECTS.length],items=[],story=[];
+function projectHTMLvg(i){const p=PROJECTS[i],n=String(i+1).padStart(2,'0'),N=String(PROJECTS.length).padStart(2,'0'),nx=PROJECTS[(i+1)%PROJECTS.length],items=[],story=[];
  const span=ar=>ar>=1.7?12:ar>=1.15?8:ar>=.95?6:4;
  p.blocks.forEach(b=>{
   if(b[0]==='t'){story.push(b[1]);return}
@@ -741,7 +755,7 @@ function projectHTMLvg(i){if(PROJECTS[i].slug==='dwello')return projectHTMLdw(i)
  const first=items[0];if(first&&first.ar<1.15&&!first.sw)first.big=7;
  const col=items.map((it,k)=>it.sw?`<div class="vi vsw">${it.h}</div>`:`<figure class="vi" style="--sp:${p.vsp?p.vsp[k]:k===0&&it.big?it.big:span(it.ar)};--ar:${it.ar}${p.vsp?';align-self:center':''}">${it.h}${it.cap?`<figcaption>${esc(it.cap)}</figcaption>`:''}</figure>`).join('');
  const facts=(p.facts||[]).filter(f=>!/working title/i.test(f));
- return `<div class="vp${p.vtop?' vtop':''}"><div class="vcol">${col}</div><aside class="vside"><div class="vs-in"><h2 class="vt">${esc(p.title)}</h2><p class="vd">${esc(p.desc)}</p></div></aside></div>`+
+ return `<div class="vp${p.vtop?' vtop':''}"><div class="vcol">${col}</div><aside class="vside"><div class="vs-in"><h2 class="vt">${esc(p.title)}</h2><p class="vd">${esc(p.desc)}</p>${(p.more||[]).map(t=>`<p class="vp2">${esc(t)}</p>`).join('')}</div></aside></div>`+
   `<a class="next blk" href="#work-${nx.slug}" style="--ar:${nx.cover.ar}"><small>NEXT</small><strong>${esc(nx.title)}</strong><span class="nart">${nx.src?`<img src="${esc(nx.src)}" alt="">`:art(nx.kind,nx.cover.ar,nx.seed,nx.pal,nx.v,nx.title)}</span></a>`}
 
 /* Dwello: long-form case study */
