@@ -316,6 +316,117 @@ body.vg .info .snd:hover{background:#fff}
 body.vg .info .snd svg{display:block;grid-area:1/1}
 body.vg .info .snd .s-on{display:none}body.vg .info .snd.on .s-on{display:block}body.vg .info .snd.on .s-off{display:none}
 body.vg .info .snd:focus-visible{outline:2px solid #000;outline-offset:2px}
+
+/* ---- Dwello case study ---- */
+.dw{--g:#315C3B;--pg:#F2F5EF;padding:calc(var(--H) + 6px) 0 0;color:#1a1a1a}
+.dw *{box-sizing:border-box}
+.dw .dwp{padding:0 clamp(14px,3.9vw,64px)}
+.dw .dwhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,3.4vw,56px);padding-top:clamp(30px,6vw,90px)}
+.dw .meta{display:grid;gap:14px;align-content:start;font-size:12px;letter-spacing:.02em}
+.dw .meta b{display:block;font-weight:500;opacity:.5;margin-bottom:2px}
+.dw .meta span{font-size:clamp(13px,1.05vw,16px);line-height:1.25;display:block}
+.dw h1.dwt{margin:0;font-weight:600;font-size:clamp(64px,15vw,260px);line-height:.85;letter-spacing:-.06em;color:var(--g)}
+.dw .dwtag{margin:clamp(14px,2vw,30px) 0 0;font-size:clamp(20px,2.6vw,42px);letter-spacing:-.03em;line-height:1.05;font-weight:500}
+.dw .dwlead{margin:clamp(14px,1.6vw,24px) 0 0;max-width:46ch;font-size:clamp(15px,1.4vw,22px);line-height:1.25;letter-spacing:-.012em}
+.dw .hero{position:relative;margin-top:clamp(36px,6vw,90px);height:clamp(420px,62vw,900px);background:radial-gradient(120% 90% at 50% 0%,#fff 0%,var(--pg) 45%,#dfe8d9 100%);overflow:hidden}
+.dw .hero .ph{position:absolute;bottom:0;width:clamp(150px,23vw,340px);aspect-ratio:430/932;border-radius:clamp(18px,3vw,40px) clamp(18px,3vw,40px) 0 0;overflow:hidden;background:#FAF9F5;box-shadow:0 30px 80px rgba(49,92,59,.28),0 0 0 1px rgba(0,0,0,.06);will-change:transform}
+.dw .hero .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.dw .hero .ph:nth-child(1){left:calc(50% - clamp(170px,26vw,380px) - clamp(150px,23vw,340px)/2 + 0px);--o:.18;transform:translateY(calc(8% + var(--py,0px)))}
+.dw .hero .ph:nth-child(2){left:calc(50% - clamp(150px,23vw,340px)/2);--o:.34;transform:translateY(calc(var(--py,0px)))}
+.dw .hero .ph:nth-child(3){left:calc(50% + clamp(170px,26vw,380px) - clamp(150px,23vw,340px)/2);--o:.1;transform:translateY(calc(14% + var(--py,0px)))}
+.dw .sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,3.4vw,56px);padding:clamp(70px,11vw,170px) clamp(14px,3.9vw,64px) 0}
+.dw .sec>h3{margin:0;font-size:12px;font-weight:500;letter-spacing:.02em;opacity:.55;position:sticky;top:calc(var(--H) + 14px);align-self:start}
+.dw .sec>h3 i{font-style:normal;margin-right:10px}
+.dw .big{margin:0;font-size:clamp(24px,3.6vw,60px);line-height:1.02;letter-spacing:-.04em;font-weight:500;max-width:22ch}
+.dw .big em{font-style:normal;color:var(--g)}
+.dw .txt{margin:clamp(16px,2vw,30px) 0 0;max-width:52ch;font-size:clamp(14px,1.2vw,19px);line-height:1.35;letter-spacing:-.01em}
+.dw .cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(26px,3.4vw,52px)}
+.dw .cloud span{border:1px solid #1a1a1a;border-radius:99px;padding:.55em 1.1em;font-size:clamp(13px,1.2vw,18px);letter-spacing:-.01em;transition:background .3s,color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.dw .cloud span:hover{background:#1a1a1a;color:#fff}
+.dw .cloud.in span{animation:dwpop .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*70ms)}
+@keyframes dwpop{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+.dw .cloud:not(.in) span{opacity:0}
+.dw .count{display:flex;align-items:baseline;gap:14px;margin-top:clamp(26px,3vw,44px)}
+.dw .count b{font-size:clamp(70px,12vw,200px);font-weight:600;letter-spacing:-.06em;line-height:.8;color:var(--g)}
+.dw .count span{font-size:clamp(13px,1.2vw,18px);max-width:20ch;line-height:1.2}
+.dw .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:clamp(30px,4vw,60px);border-top:1px solid #1a1a1a;counter-reset:st}
+.dw .steps div{padding:14px 10px 0 0;font-size:clamp(11px,.95vw,15px);line-height:1.15;position:relative;counter-increment:st}
+.dw .steps div:before{content:counter(st,decimal-leading-zero);display:block;opacity:.45;font-size:11px;margin-bottom:26px}
+.dw .steps div:after{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--g)}
+.dw .ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.1vw,18px);margin-top:clamp(26px,3.4vw,52px)}
+.dw .idea{border:1px solid #d3d3d3;border-radius:22px;padding:clamp(16px,1.8vw,28px);min-height:clamp(180px,20vw,300px);display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(14px,1.25vw,20px);line-height:1.15;letter-spacing:-.02em;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dw .idea small{font-size:11px;letter-spacing:.04em;opacity:.5}
+.dw .idea.win{background:var(--g);border-color:var(--g);color:#fff}
+.dw .idea.win small{opacity:.8}
+.dw .idea:hover{transform:translateY(-6px)}
+.dw .concept{background:var(--pg);margin-top:clamp(70px,11vw,170px);padding:clamp(60px,9vw,140px) clamp(14px,3.9vw,64px)}
+.dw .concept .dwm{font-size:clamp(70px,17vw,300px);font-weight:600;letter-spacing:-.065em;line-height:.8;color:var(--g);margin:0}
+.dw .concept .dwm small{display:block;font-size:clamp(16px,2.4vw,38px);font-weight:400;letter-spacing:-.02em;margin-top:.5em}
+.dw .pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,40px);margin-top:clamp(36px,6vw,90px)}
+.dw .pts p{margin:0;border-top:1px solid var(--g);padding-top:14px;font-size:clamp(14px,1.2vw,19px);line-height:1.3}
+.dw .persona{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(14px,2.4vw,40px);margin-top:clamp(26px,3.4vw,52px);align-items:start}
+.dw .persona .pic{border-radius:26px;overflow:hidden;aspect-ratio:1598/1956;position:relative}
+.dw .persona .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.dw .persona h4{margin:0;font-size:clamp(40px,6vw,100px);font-weight:600;letter-spacing:-.05em;line-height:.85;color:var(--g)}
+.dw .persona ul{list-style:none;margin:clamp(14px,1.6vw,24px) 0 0;padding:0;display:grid;gap:0}
+.dw .persona li{padding:.7em 0;border-top:1px solid #ddd;font-size:clamp(13px,1.15vw,18px);line-height:1.25}
+.dw .persona h5{margin:clamp(20px,2.4vw,36px) 0 0;font-size:12px;font-weight:500;letter-spacing:.03em;opacity:.55}
+.dw .journey{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);margin-top:clamp(70px,11vw,170px);padding:0 clamp(14px,3.9vw,64px);background:#fff}
+.dw .jh{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,3.4vw,56px)}
+.dw .jh h3{margin:0;font-size:12px;font-weight:500;opacity:.55}
+.dw .jstick{position:sticky;top:calc(var(--H) + 10px);height:calc(100vh - var(--H) - 20px);display:flex;align-items:center;justify-content:center;grid-column:2;grid-row:2}
+.dw .jphone{position:relative;height:min(86%,860px);aspect-ratio:430/932;border-radius:clamp(22px,3vw,44px);overflow:hidden;background:#FAF9F5;box-shadow:0 30px 80px rgba(49,92,59,.25),0 0 0 1px rgba(0,0,0,.08)}
+.dw .jphone img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .5s;will-change:transform}
+.dw .jphone img.on{opacity:1}
+.dw .jsteps{grid-column:1;grid-row:2}
+.dw .jstep{min-height:80vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.dw .jstep.on{opacity:1}
+.dw .jstep small{font-size:12px;opacity:.55;letter-spacing:.03em}
+.dw .jstep h4{margin:.4em 0 0;font-size:clamp(28px,4.4vw,72px);font-weight:500;letter-spacing:-.045em;line-height:.95}
+.dw .jstep p{margin:1em 0 0;max-width:34ch;font-size:clamp(14px,1.25vw,20px);line-height:1.3}
+.dw .quote{margin-top:clamp(26px,3.4vw,52px);border-left:3px solid var(--g);padding-left:clamp(14px,1.6vw,24px);font-size:clamp(16px,1.7vw,28px);line-height:1.15;letter-spacing:-.025em;max-width:30ch}
+.dw .quote small{display:block;margin-top:.8em;font-size:12px;letter-spacing:.03em;opacity:.55}
+.dw .pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px);margin-top:clamp(26px,3.4vw,52px)}
+.dw .pair{display:grid;gap:12px}
+.dw .pair .a,.dw .pair .b{border-radius:14px;overflow:hidden;position:relative;background:#fafafa;box-shadow:0 0 0 1px rgba(0,0,0,.07)}
+.dw .pair .a{aspect-ratio:3/4}.dw .pair .b{aspect-ratio:3/4}
+.dw .pair img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.dw .pair em{font-style:normal;position:absolute;left:10px;top:10px;font-size:10px;letter-spacing:.06em;background:#fff;border-radius:99px;padding:.3em .8em;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.dw .pair em.g{background:var(--g);color:#fff;box-shadow:none}
+.dw .pair h6{margin:0;font-size:13px;font-weight:500}
+.dw .pal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:clamp(26px,3.4vw,52px);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.dw .pal div{aspect-ratio:1/2.2;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:clamp(9px,.9vw,13px);line-height:1.2}
+.dw .pal b{font-weight:500}.dw .pal span{opacity:.65}
+.dw .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.1vw,18px);margin-top:clamp(18px,2.4vw,36px)}
+.dw .strip figure{margin:0;border-radius:18px;overflow:hidden;background:#FAF9F5;box-shadow:0 0 0 1px rgba(0,0,0,.07);align-self:start}
+.dw .strip img{display:block;width:100%;height:auto}
+.dw .fin{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.1vw,18px);margin-top:clamp(26px,3.4vw,52px);align-items:start}
+.dw .fin figure{margin:0;border-radius:clamp(12px,1.6vw,26px);overflow:hidden;background:#FAF9F5;box-shadow:0 0 0 1px rgba(0,0,0,.07)}
+.dw .fin img{display:block;width:100%;height:auto}
+.dw .fin figure:nth-child(even){margin-top:clamp(20px,5vw,80px)}
+.js .dw .rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .dw .rv.in{opacity:1;transform:none}
+body.vg #v-proj .dw~.next{padding-top:0}
+@media(max-width:820px){
+.dw .dwhead,.dw .sec,.dw .jh{grid-template-columns:minmax(0,1fr)}
+.dw .sec>h3{position:static}
+.dw .steps{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
+.dw .steps div{border-top:1px solid #1a1a1a;padding-bottom:18px}
+.dw .ideas,.dw .pts,.dw .pairs{grid-template-columns:minmax(0,1fr)}
+.dw .pair{grid-template-columns:1fr 1fr}
+.dw .persona{grid-template-columns:minmax(0,1fr)}
+.dw .journey{grid-template-columns:minmax(0,1fr)}
+.dw .jstick{grid-column:1;grid-row:2;top:calc(var(--H) + 4px);height:52vh;z-index:2;background:linear-gradient(#fff 85%,rgba(255,255,255,0))}
+.dw .jsteps{grid-column:1;grid-row:3;margin-top:-4vh}
+.dw .jstep{min-height:62vh;justify-content:flex-end;padding-bottom:6vh}
+.dw .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dw .fin{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dw .fin figure:nth-child(even){margin-top:0}
+.dw .pal{grid-template-columns:repeat(4,minmax(0,1fr))}.dw .pal div{aspect-ratio:1/1.4}
+.dw .hero .ph:nth-child(1){left:-8%}.dw .hero .ph:nth-child(3){left:auto;right:-8%}
+}
+/* custom cursor */
+html,body,a,button,video,summary,[role=button],.gt,.cv,.next,.snd,.pp{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2240%22%20height=%2240%22%20viewBox=%220%200%20422%20418%22%3E%3Crect%20width=%22422%22%20height=%22418%22%20rx=%2246%22%20fill=%22%23E10600%22/%3E%3Cpath%20transform=%22rotate%28-90%20211%20209%29%22%20fill=%22%23fff%22%20d=%22M80%2080H255A90%2090%200%200%201%20345%20170V343H250V240L147%20343L80%20276L183%20174H80Z%22/%3E%3C/svg%3E") 8 7,auto!important}
 </style>
 <section id="v-info" class="view">
   <div class="info">
@@ -617,7 +728,7 @@ function block(b,p){const pi=p.pal,T=p.title,k=x=>x==null?p.kind:x;
   case 'vid':return `<div class="blk i" style="--wv:${b[1]};--x:${b[2]};--ar:${b[3]}"><figure><video src="${esc(b[4])}" autoplay muted loop playsinline></video></figure></div>`}
  return ''}
 /* Grid White project page: a collage of the work on the left, the text on the right */
-function projectHTMLvg(i){const p=PROJECTS[i],n=String(i+1).padStart(2,'0'),N=String(PROJECTS.length).padStart(2,'0'),nx=PROJECTS[(i+1)%PROJECTS.length],items=[],story=[];
+function projectHTMLvg(i){if(PROJECTS[i].slug==='dwello')return projectHTMLdw(i);const p=PROJECTS[i],n=String(i+1).padStart(2,'0'),N=String(PROJECTS.length).padStart(2,'0'),nx=PROJECTS[(i+1)%PROJECTS.length],items=[],story=[];
  const span=ar=>ar>=1.7?12:ar>=1.15?8:ar>=.95?6:4;
  p.blocks.forEach(b=>{
   if(b[0]==='t'){story.push(b[1]);return}
@@ -632,6 +743,48 @@ function projectHTMLvg(i){const p=PROJECTS[i],n=String(i+1).padStart(2,'0'),N=St
  const facts=(p.facts||[]).filter(f=>!/working title/i.test(f));
  return `<div class="vp${p.vtop?' vtop':''}"><div class="vcol">${col}</div><aside class="vside"><div class="vs-in"><h2 class="vt">${esc(p.title)}</h2><p class="vd">${esc(p.desc)}</p></div></aside></div>`+
   `<a class="next blk" href="#work-${nx.slug}" style="--ar:${nx.cover.ar}"><small>NEXT</small><strong>${esc(nx.title)}</strong><span class="nart">${nx.src?`<img src="${esc(nx.src)}" alt="">`:art(nx.kind,nx.cover.ar,nx.seed,nx.pal,nx.v,nx.title)}</span></a>`}
+
+/* Dwello: long-form case study */
+function projectHTMLdw(i){const nx=PROJECTS[(i+1)%PROJECTS.length];
+ const apps=['WhatsApp','Facebook','Instagram','Yad2','Gmail','Google Maps','Notes','Calendar','Google Search'];
+ const J=[['Home','Noa opens Dwello and sees where she stands: today\u2019s visit, a missing document, her recent saves and her progress through the process.','img/dw-s1.jpg'],
+  ['Saved apartments','Apartments she saves are grouped by status: visit, waiting for a reply, new.','img/dw-s2.jpg'],
+  ['Apartment details','After a visit she adds what she found: confirmed details, personal notes, pros and cons, visit photos and documents.','img/dw-s3.jpg'],
+  ['Visit checklist','Questions to ask and things to check: natural light, water pressure, noise. Things to photograph, and a place for personal notes.','img/dw-s4.jpg'],
+  ['Comparison','Two apartments side by side, with an AI insight and clear labels: better value, better fit.','img/dw-s5.jpg'],
+  ['Closing & move-in','Priority actions, documents and key collection in one place, with a readiness score.','img/dw-s6.jpg']];
+ const sw=[['#1A1A1A','Soft black','Primary text'],['#666666','Dark grey','Secondary text'],['#D3D3D3','Mid grey','Lines, icons'],['#F2F2F2','Light grey','Cards'],['#FFFFFF','White','Background'],['#F2F5EF','Pale green','Main action cards'],['#315C3B','Green','Brand colour']];
+ const sec=(l,n,h)=>`<section class="sec"><h3><i>${n}</i>${l}</h3><div class="rv">${h}</div></section>`;
+ return `<div class="dw">
+ <div class="dwp"><div class="dwhead"><div class="meta"><div><b>Category</b><span>UX/UI Design, Product Design</span></div><div><b>Type</b><span>Mobile app</span></div><div><b>Course</b><span>Shenkar, Digital Products 1.0<br>(Aviran Revach), Year 2</span></div></div>
+ <div><h1 class="dwt">Dwello</h1><p class="dwtag">Settle with Dwello.</p><p class="dwlead">A smart app that supports users throughout the apartment search process, making it feel clearer, more organized, and calmer.</p></div></div></div>
+ <div class="hero" aria-hidden="false"><div class="ph"><img src="img/dw-s2.jpg" alt="Dwello saved apartments screen"></div><div class="ph"><img src="img/dw-s1.jpg" alt="Dwello home screen"></div><div class="ph"><img src="img/dw-s6.jpg" alt="Dwello move-in screen"></div></div>
+ ${sec('Problem','01',`<p class="big">Looking for an apartment happens in <em>nine places</em> at once.</p><p class="txt">Information is scattered across platforms, chats, documents and people. It is hard to track what was seen and what is still relevant, and every step of the move starts from scratch.</p><div class="count"><b>9</b><span>apps Noa uses today for a single move</span></div><div class="cloud">${apps.map((a,k)=>`<span style="--k:${k}">${a}</span>`).join('')}</div>`)}
+ ${sec('Process','02',`<p class="big">From a first idea to a full set of screens.</p><div class="steps"><div>Ideas</div><div>Persona and concept</div><div>References</div><div>Wireframes</div><div>User story</div><div>Visual design</div><div>Final screens</div></div>`)}
+ ${sec('Ideas','03',`<p class="big">Three ideas on the table. One felt like a real everyday problem.</p><div class="ideas"><div class="idea win"><small>CHOSEN</small>Managing the process of finding an apartment and moving in.</div><div class="idea"><small>IDEA 02</small>A platform for managing dealings with tradespeople during a home renovation.</div><div class="idea"><small>IDEA 03</small>A control center for new freelancers: accountant, insurance, documents, payments, clients and authorities.</div></div>`)}
+ <div class="concept"><div class="rv"><p class="dwm">Dwello<small>Settle with Dwello</small></p><div class="pts"><p>An app that helps young people manage the move to a new apartment in an organized way.</p><p>One place for every step: search, clarifying details, coordinating visits, comparing options, closing the contract and moving in.</p><p>It aims to lessen load and confusion, and to give more control and understanding along the way.</p></div></div></div>
+ ${sec('Persona','04',`<p class="big">Meet Noa, someone who is in the middle of this right now.</p><div class="persona"><div class="pic"><img src="img/dw-noa.jpg" alt="Noa, the Dwello persona" loading="lazy"></div><div><h4>Noa, 27</h4><ul><li>Interior design student at HIT</li><li>Works part-time in digital marketing</li><li>In a relationship; her partner works full-time as an analyst at a startup</li></ul><h5>GOALS</h5><ul><li>Manage the whole search and move in one place</li><li>Compare options clearly</li><li>Have a secure, organized decision process</li></ul><h5>PAIN POINTS</h5><ul><li>Information scattered across platforms and chats</li><li>Hard to track what was seen and what is still relevant</li></ul></div></div>`)}
+ ${sec('References','05',`<p class="big">What other apps do well, and where they stop.</p><p class="txt">I went through Google Maps, Apple Notes, Airbnb-like apps, Pinterest and Duolingo, marking what works and what doesn\u2019t.</p><blockquote class="quote">Pinterest is strong at organizing and collecting, but weaker at helping people decide.<small>FROM THE REFERENCE ANALYSIS</small></blockquote>`)}
+ <div class="journey"><div class="jh"><h3>06 User journey</h3><p class="big rv">A walk through Noa\u2019s move, one screen at a time.</p></div>
+ <div class="jsteps">${J.map((j,k)=>`<div class="jstep${k?'':' on'}" data-k="${k}"><small>${String(k+1).padStart(2,'0')} / 06</small><h4>${j[0]}</h4><p>${j[1]}</p></div>`).join('')}</div>
+ <div class="jstick"><div class="jphone">${J.map((j,k)=>`<img src="${j[2]}" alt="${j[0]} screen" class="${k?'':'on'}" loading="${k?'lazy':'eager'}">`).join('')}</div></div></div>
+ ${sec('Wireframes','07',`<p class="big">Medium fidelity first, in two iterations.</p><div class="pairs">${[['Home','img/dw-wf-home.jpg','img/dw-s1.jpg'],['Saved apartments','img/dw-wf-saved.jpg','img/dw-s2.jpg'],['Comparison','img/dw-wf-compare.jpg','img/dw-s5.jpg']].map(p=>`<div class="pair"><div class="a"><em>WIREFRAME</em><img src="${p[1]}" alt="${p[0]} wireframe" loading="lazy"></div><div class="b"><em class="g">FINAL</em><img src="${p[2]}" alt="${p[0]} final design" loading="lazy"></div><h6>${p[0]}</h6></div>`).join('')}</div>`)}
+ ${sec('Visual language','08',`<p class="big">Calm, warm and green, so the main action is always clear.</p><div class="pal">${sw.map(c=>{const dk=['#1A1A1A','#666666','#315C3B'].includes(c[0]);return `<div style="background:${c[0]};color:${dk?'#fff':'#1a1a1a'}"><b>${c[0]}</b><span>${c[1]}</span><span>${c[2]}</span></div>`}).join('')}</div><div class="strip"><figure><img src="img/dw-c1.jpg" alt="Visit today and missing document cards" loading="lazy"></figure><figure><img src="img/dw-c2.jpg" alt="Checklist question rows" loading="lazy"></figure><figure><img src="img/dw-c3.jpg" alt="Comparison header" loading="lazy"></figure><figure><img src="img/dw-c4.jpg" alt="Priority actions" loading="lazy"></figure></div>`)}
+ ${sec('Final screens','09',`<p class="big">Six screens, one calm flow.</p><div class="fin">${['s1','s2','s3','s4','s5','s6'].map(k=>`<figure><img src="img/dw-${k}.jpg" alt="Dwello final screen" loading="lazy"></figure>`).join('')}</div>`)}
+ </div>`+
+ `<a class="next blk" href="#work-${nx.slug}" style="--ar:${nx.cover.ar}"><small>NEXT</small><strong>${esc(nx.title)}</strong><span class="nart">${nx.src?`<img src="${esc(nx.src)}" alt="">`:art(nx.kind,nx.cover.ar,nx.seed,nx.pal,nx.v,nx.title)}</span></a>`}
+let dwRAF=0,dwOff=null;
+function initDw(pv){const dw=pv.querySelector('.dw');if(!dw)return;
+ reveal(dw,'.rv,.cloud');
+ const steps=[...dw.querySelectorAll('.jstep')],imgs=[...dw.querySelectorAll('.jphone img')],phone=dw.querySelector('.jphone'),ph=[...dw.querySelectorAll('.hero .ph')],hero=dw.querySelector('.hero');
+ function upd(){dwRAF=0;if(!document.body.contains(dw))return;const vh=innerHeight;let act=0,best=1e9;
+  steps.forEach((s,k)=>{const r=s.getBoundingClientRect(),c=Math.abs((r.top+r.height/2)-vh*.55);if(c<best){best=c;act=k}});
+  steps.forEach((s,k)=>s.classList.toggle('on',k===act));imgs.forEach((im,k)=>im.classList.toggle('on',k===act));
+  const r=steps[act].getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh*.75-r.top)/(r.height+vh*.2))),im=imgs[act],ex=Math.max(0,im.offsetHeight-phone.clientHeight);
+  im.style.transform=`translateY(${-ex*p}px)`;
+  if(!reduce){const hr=hero.getBoundingClientRect(),t=Math.max(-1,Math.min(1,(hr.top+hr.height/2-vh/2)/vh));ph.forEach((e,k)=>e.style.setProperty('--py',(t*(k===1?-40:-90+k*20))+'px'))}}
+ const req=()=>{if(!dwRAF)dwRAF=requestAnimationFrame(upd)};
+ if(dw._h)removeEventListener('scroll',dw._h);dw._h=req;addEventListener('scroll',req,{passive:true});addEventListener('resize',req);imgs.forEach(im=>im.addEventListener('load',req));req()}
 function projectHTML(i){const p=PROJECTS[i],n=String(i+1).padStart(2,'0'),N=String(PROJECTS.length).padStart(2,'0'),nx=PROJECTS[(i+1)%PROJECTS.length];
  if(document.body.classList.contains('vg'))return projectHTMLvg(i);
  return `<div class="p-top"><p class="p-meta">${n} / ${N}<br>${p.cats.join(' / ')}${(p.facts||[]).map(f=>'<br>'+esc(f)).join('')}${p.real?'':'<br><span class="ph">Placeholder project</span>'}</p><h2 class="p-title"${p.tsz?` style="font-size:${p.tsz}"`:''}>${esc(p.title)}</h2></div>`+
@@ -796,7 +949,7 @@ function render(k){cur=k;menuOpen(false);document.querySelectorAll('#v-proj vide
  ['home','proj','info'].forEach(v=>$('#v-'+v).classList.remove('on'));
  if(k==='home'){$('#v-home').classList.add('on');document.title='ROTEM SHARABI — Product Designer';scrollTo(0,homeY);measure();par();reveal(grid,'.gt')}
  else if(k==='info'){$('#v-info').classList.add('on');document.title='Info — ROTEM SHARABI';scrollTo(0,0)}
- else{const i=PROJECTS.findIndex(p=>'work-'+p.slug===k),pv=$('#v-proj');pv.innerHTML=projectHTML(i);noOrphans(pv);pv.classList.add('on');document.title=PROJECTS[i].title+' — ROTEM SHARABI';scrollTo(0,0);reveal(pv,'.blk,.vi');
+ else{const i=PROJECTS.findIndex(p=>'work-'+p.slug===k),pv=$('#v-proj');pv.innerHTML=projectHTML(i);noOrphans(pv);pv.classList.add('on');document.title=PROJECTS[i].title+' — ROTEM SHARABI';scrollTo(0,0);reveal(pv,'.blk,.vi');initDw(pv);
   pv.querySelectorAll('.pp').forEach(b=>b.onclick=()=>{const s=b.closest('.blk').querySelector('svg'),paused=b.dataset.p==='1';paused?s.unpauseAnimations():s.pauseAnimations();b.dataset.p=paused?'0':'1';b.textContent=paused?'PAUSE':'PLAY';b.setAttribute('aria-label',paused?'Pause animation':'Play animation')});
   {const av=pv.querySelector('video[controls]');if(av&&!reduce&&av.getBoundingClientRect().top<innerHeight*.85){av.currentTime=0;const pr=av.play();if(pr&&pr.catch)pr.catch(()=>{av.muted=true;av.play().catch(()=>{})})}}
   if(reduce)pv.querySelectorAll('svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations())}
