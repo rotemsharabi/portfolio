@@ -430,6 +430,12 @@ html,body,a,button,video,summary,[role=button],.gt,.cv,.next,.snd,.pp{cursor:url
 body.vg .tnav a.cur{color:#E10600}
 body.vg .end a{text-decoration:none;transition:color .2s}
 body.vg .end a:hover{color:#E10600}
+/* sound toggle on project-page videos (same button as Info) */
+body.vg .vi .snd{position:absolute;right:clamp(10px,1.4vw,20px);top:clamp(10px,1.4vw,20px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#000;display:grid;place-items:center;padding:0;z-index:3;-webkit-tap-highlight-color:transparent;transition:background .25s ease}
+body.vg .vi .snd:hover{background:#fff}
+body.vg .vi .snd svg{display:block;grid-area:1/1;width:22px;height:22px}
+body.vg .vi .snd .s-on{display:none}body.vg .vi .snd.on .s-on{display:block}body.vg .vi .snd.on .s-off{display:none}
+body.vg .vi .snd:focus-visible{outline:2px solid #000;outline-offset:2px}
 </style>
 <section id="v-info" class="view">
   <div class="info">
@@ -664,6 +670,14 @@ const PROJECTS=[
   desc:'A live-action remake of the Powerpuff Girls opening sequence, set side by side with the original.',
   blocks:[
    ['vidc',100,50,1.3333,'img/pp.mp4','img/pp-poster.jpg']
+  ]},
+ {slug:'by-the-sea',vsp:[12],real:true,title:'By the Sea',tsz:'clamp(50px,13vw,250px)',cats:['Video'],kind:'ui',pal:4,seed:16,v:0,
+  src:'img/t-bs.jpg',cover:{w:22,x:50,ar:1.3333,gap:4,sp:.03},
+  facts:['Video','Working title'],
+  note:'A walk along the rocks by the sea, with seals and seabirds.',
+  desc:'A walk along the rocks by the sea, with seals, seabirds and fish.',
+  blocks:[
+   ['vidc',100,50,1.3333,'img/bs.mp4','img/bs-poster.jpg']
   ]}
 ];
 
@@ -731,6 +745,7 @@ function art(kind,ar,seed,pi,v=0,title=''){const H=1000,W=Math.round(H*ar),u=UID
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${G[kind](W,H,R,PAL[pi],v,u,String(title).toUpperCase())}</svg>`}
 
 /* ---- project pages ---- */
+const SNDBTN='<button class="snd" type="button" aria-label="Turn sound on" aria-pressed="false"><svg class="s-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="s-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>';
 function block(b,p){const pi=p.pal,T=p.title,k=x=>x==null?p.kind:x;
  switch(b[0]){
   case 't':return `<div class="blk t" style="--x:${b[2]??8}"><p>${esc(b[1])}</p></div>`;
@@ -741,7 +756,7 @@ function block(b,p){const pi=p.pal,T=p.title,k=x=>x==null?p.kind:x;
   case 'sw':return `<div class="blk sw">${b[1].map(c=>`<div class="sc"><i style="background:${c[0]}"></i><b>${esc(c[0])}</b><span>${esc(c[1])}</span><em>${esc(c[2])}</em></div>`).join('')}</div>`;
   case 's':return `<div class="blk s" style="font-family:${SPEC_FONTS[b[2]]||MONO};font-size:${b[3]}vw;background:${b[4]};color:${b[5]};padding-top:3vw;padding-bottom:3vw;${b[2]==='Bodoni'?'font-style:italic;font-weight:900;':''}">${esc(b[1])}</div>`;
   case 'img':return `<div class="blk i" style="--wv:${b[1]};--x:${b[2]};--ar:${b[3]}"><figure><img src="${esc(b[4])}" alt="${esc(b[5]||'')}" loading="lazy" decoding="async"></figure></div>`;
-  case 'vidc':return `<div class="blk i" style="--wv:${b[1]};--x:${b[2]};--ar:${b[3]}"><figure><video src="${esc(b[4])}" poster="${esc(b[5]||'')}" controls playsinline preload="metadata"></video></figure></div>`
+  case 'vidc':return `<div class="blk i" style="--wv:${b[1]};--x:${b[2]};--ar:${b[3]}"><figure><video src="${esc(b[4])}" poster="${esc(b[5]||'')}" controls playsinline preload="metadata"></video>${SNDBTN}</figure></div>`
   case 'vid':return `<div class="blk i" style="--wv:${b[1]};--x:${b[2]};--ar:${b[3]}"><figure><video src="${esc(b[4])}" autoplay muted loop playsinline></video></figure></div>`}
  return ''}
 /* Grid White project page: a collage of the work on the left, the text on the right */
@@ -751,7 +766,7 @@ function projectHTMLvg(i){const p=PROJECTS[i],n=String(i+1).padStart(2,'0'),N=St
   if(b[0]==='t'){story.push(b[1]);return}
   if(b[0]==='img')items.push({ar:b[3],h:`<img src="${esc(b[4])}" alt="${esc(b[5]||'')}" loading="lazy" decoding="async">`});
   else if(b[0]==='vid')items.push({ar:b[3],h:`<video src="${esc(b[4])}" autoplay muted loop playsinline></video>`});
-  else if(b[0]==='vidc')items.push({ar:b[3],h:`<video src="${esc(b[4])}" poster="${esc(b[5]||'')}" controls playsinline preload="metadata"></video>`});
+  else if(b[0]==='vidc')items.push({ar:b[3],h:`<video src="${esc(b[4])}" poster="${esc(b[5]||'')}" controls playsinline preload="metadata"></video>${SNDBTN}`});
   else if(b[0]==='r')b[2].forEach(it=>{if(it[5])items.push({ar:it[1],cap:it[7],h:`<img src="${esc(it[5])}" alt="${esc(it[6]||'')}" loading="lazy" decoding="async">`})});
   else if(b[0]==='sw')items.push({ar:0,sw:1,h:block(b,p)});
   else if(b[0]==='i'||b[0]==='f'||b[0]==='m')items.push({ar:b[3]||b[1],h:art(b[5]!=null&&b[0]!=='f'?b[5]:p.kind,b[3]||b[1],b[4]||b[2]||1,p.pal,0,p.title)})});
@@ -962,11 +977,15 @@ function infoVid(on){const iv=document.querySelector('#v-info video');if(!iv)ret
  iv.currentTime=0;iv.muted=true;syncSnd();const p=iv.play();if(p&&p.catch)p.catch(()=>{})}
 function syncSnd(){const iv=document.querySelector('#v-info video'),b=document.querySelector('#v-info .snd');if(!iv||!b)return;b.classList.toggle('on',!iv.muted);b.setAttribute('aria-pressed',String(!iv.muted));b.setAttribute('aria-label',iv.muted?'Turn sound on':'Turn sound off')}
 (()=>{const iv=document.querySelector('#v-info video'),b=document.querySelector('#v-info .snd');if(!iv||!b)return;b.addEventListener('click',()=>{iv.muted=!iv.muted;if(!iv.muted){iv.volume=1;iv.play().catch(()=>{})}syncSnd()})})();
+/* project-page video sound buttons */
+function syncPsnd(v){const b=v.parentNode&&v.parentNode.querySelector('.snd');if(!b)return;const on=!v.muted&&v.volume>0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.vi .snd');if(!b)return;const v=b.parentNode.querySelector('video');if(!v)return;v.muted=!v.muted;if(!v.muted){v.volume=1;v.play().catch(()=>{})}syncPsnd(v)});
+document.addEventListener('volumechange',e=>{if(e.target.tagName==='VIDEO')syncPsnd(e.target)},true);
 function render(k){cur=k;menuOpen(false);document.querySelectorAll('#v-proj video').forEach(v=>v.pause());infoVid(k==='info');document.querySelectorAll('.tnav a').forEach(a=>a.classList.toggle('cur',(a.getAttribute('href')==='#info')===(k==='info')));document.body.dataset.v=k==='home'?'home':k==='info'?'info':'proj';
  ['home','proj','info'].forEach(v=>$('#v-'+v).classList.remove('on'));
  if(k==='home'){$('#v-home').classList.add('on');document.title='ROTEM SHARABI — Product Designer';scrollTo(0,homeY);measure();par();reveal(grid,'.gt')}
  else if(k==='info'){$('#v-info').classList.add('on');document.title='Info — ROTEM SHARABI';scrollTo(0,0)}
- else{const i=PROJECTS.findIndex(p=>'work-'+p.slug===k),pv=$('#v-proj');pv.innerHTML=projectHTML(i);noOrphans(pv);pv.classList.add('on');document.title=PROJECTS[i].title+' — ROTEM SHARABI';scrollTo(0,0);reveal(pv,'.blk,.vi');initDw(pv);
+ else{const i=PROJECTS.findIndex(p=>'work-'+p.slug===k),pv=$('#v-proj');pv.innerHTML=projectHTML(i);noOrphans(pv);pv.classList.add('on');document.title=PROJECTS[i].title+' — ROTEM SHARABI';scrollTo(0,0);reveal(pv,'.blk,.vi');initDw(pv);pv.querySelectorAll('.vi video').forEach(syncPsnd);
   pv.querySelectorAll('.pp').forEach(b=>b.onclick=()=>{const s=b.closest('.blk').querySelector('svg'),paused=b.dataset.p==='1';paused?s.unpauseAnimations():s.pauseAnimations();b.dataset.p=paused?'0':'1';b.textContent=paused?'PAUSE':'PLAY';b.setAttribute('aria-label',paused?'Pause animation':'Play animation')});
   {const av=pv.querySelector('video[controls]');if(av&&!reduce&&av.getBoundingClientRect().top<innerHeight*.85){av.currentTime=0;const pr=av.play();if(pr&&pr.catch)pr.catch(()=>{av.muted=true;av.play().catch(()=>{})})}}
   if(reduce)pv.querySelectorAll('svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations())}
